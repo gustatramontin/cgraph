@@ -25,25 +25,33 @@
 #define MAX_NODES 100
 
 typedef struct {
+  size_t node;
+  size_t weight;
+} Edge;
+
+typedef Edge ListType;
+
+typedef struct {
   size_t length;
-  size_t * values;
+  ListType* values;
 } List;
 
 List list_new(size_t max_size) {
   List l;
   l.length = 0;
-  l.values = (size_t*) malloc(sizeof(size_t)*max_size);
+  l.values = (ListType*) malloc(sizeof(ListType)*max_size);
 
   return l;
 }
 
-static inline void list_push(List *l, size_t value) {
+static inline void list_push(List *l, ListType value) {
   l->values[l->length++] = value;
 }
 
-static inline size_t list_at(List *l, size_t index) {
+static inline ListType list_at(List *l, size_t index) {
   return l->values[index];
 }
+
 
 typedef struct {
   size_t n; // number of nodes
@@ -71,15 +79,15 @@ void graph_add_node(Graph *g, size_t value) {
   g->n = MAX(g->n, value);
 }
 
-void graph_add_edge(Graph *g, size_t node_1, size_t node_2) {
-  list_push(&g->nodes[node_1], node_2);
-  list_push(&g->nodes[node_2], node_1);
+void graph_add_edge(Graph *g, size_t node_1, size_t node_2, size_t weight) {
+  list_push(&g->nodes[node_1], (Edge){node_2, weight});
+  list_push(&g->nodes[node_2], (Edge){node_1, weight});
 }
 
 static inline size_t graph_degress(Graph *g, size_t node) {
   return g->nodes[node].length;
 }
-static inline size_t graph_edge(Graph *g, size_t node, size_t i) {
+static inline Edge graph_neighbor(Graph *g, size_t node, size_t i) {
   return list_at(&g->nodes[node], i);
 }
 
@@ -88,8 +96,8 @@ void graph_depth_first_search_step(Graph *g, size_t node, bool * visited, NodeOp
   visited[node] = true;
   node_operation(node);
 
-  for (int i=0; i<graph_degress(g, node); i++) {
-    size_t ith_node = graph_edge(g, node, i);
+  for (int i=0; i < graph_degress(g, node); i++) {
+    size_t ith_node = graph_neighbor(g, node, i).node;
     graph_depth_first_search_step(g, ith_node, visited, node_operation);
   }
 }

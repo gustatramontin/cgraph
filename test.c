@@ -7,12 +7,12 @@ void print_node(size_t node) {
 int main() {
 
   Graph g = graph_new(6);
-  graph_add_edge(&g, 1, 2);
-  graph_add_edge(&g, 1, 4);
-  graph_add_edge(&g, 2, 5);
-  graph_add_edge(&g, 2, 3);
-  graph_add_edge(&g, 3, 6);
-  graph_add_edge(&g, 5, 6);
+  graph_add_edge(&g, 1, 2, 1);
+  graph_add_edge(&g, 1, 4, 1);
+  graph_add_edge(&g, 2, 5, 1);
+  graph_add_edge(&g, 2, 3, 1);
+  graph_add_edge(&g, 3, 6, 1);
+  graph_add_edge(&g, 5, 6, 1);
 
   
   
