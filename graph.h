@@ -102,6 +102,18 @@ static inline Edge graph_neighbor(Graph *g, size_t node, size_t i) {
   return list_at(&g->nodes[node], i);
 }
 
+Edge * graph_edge_list(Graph *g) {
+  Edge * edges = (Edge*) malloc(sizeof(Edge)*2*g->m);
+  size_t edges_length = 0;
+
+  for (int i=0; i < MAX_NODES; i++)
+    if (graph_node_exists(g, i))
+      for (int j=0; j < g->nodes[i].length; j++)
+          edges[edges_length++] = graph_neighbor(g, i, j);
+
+  return edges;
+}
+
 /* 
  * Graph Traversal Operations
  */
@@ -167,18 +179,11 @@ void union_find_unite(size_t * link, size_t * size, size_t node_a, size_t node_b
   link[b] = a;
   
 }
+
 Graph graph_kruskal(Graph *g) {
-  Edge * edges = (Edge*) malloc(sizeof(Edge)*2*g->m);
-  size_t edges_length = 0;
 
-  for (int i=0; i < MAX_NODES; i++) {
-    if (graph_node_exists(g, i)) {
-      for (int j=0; j < g->nodes[i].length; j++) {
-          edges[edges_length++] = graph_neighbor(g, i, j);
-      }
-    }
-  }
-
+  Edge * edges = graph_edge_list(g);
+  size_t edges_length = 2*g->m;
   qsort(edges, edges_length, sizeof(Edge), graph_edge_comparator);
 
   
