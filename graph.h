@@ -1,19 +1,18 @@
 /* 
  *
- * CONVENTIONS:
- *
- * snake_case for and function names
+ * NAMING CONVENTIONS:
+ * 
+ * snake_case for variable and function names
  * PascalCase for defined types
  * ALLCAPS for macros 
  *
- * Naming:
- *  always use full name unless:
- *    - its a common abbrevition(n,k,i)
- *    - the paraneter is the structure where the funcition operates
+ * always use full name for function and variables unless:
+ *   - its a common abbrevition(n,k,i)
+ *   - it will be widely used and its easy to deduce its meaning
  *
  *
  * FUNCTION NAMING:
- *      [data_structure]_[operation]
+ *      return_type [data_structure]_[operation](parameters...)
  */
 
 #include <stdbool.h>
@@ -71,9 +70,8 @@ static inline ListType list_at(List *l, size_t index) {
 
 Graph graph_new() {
   Graph g = {.n = 0, .m = 0};
-  for (int i=0; i<MAX_NODES; i++) {
+  for (int i=0; i<MAX_NODES; i++)
     g.nodes[i] = list_new(MAX_NODES);
-  }
 
   return g;
 };
@@ -88,10 +86,8 @@ bool * graph_make_visited_array(Graph *g) {
 }
 
 void graph_add_edge(Graph *g, size_t node_1, size_t node_2, size_t weight) {
-  if (!graph_node_exists(g, node_1))
-    g->n++;
-  if (!graph_node_exists(g, node_2))
-    g->n++;
+  if (!graph_node_exists(g, node_1)) g->n++;
+  if (!graph_node_exists(g, node_2)) g->n++;
 
   list_push(&g->nodes[node_1], (Edge){node_1, node_2, weight});
   list_push(&g->nodes[node_2], (Edge){node_1, node_2, weight});
